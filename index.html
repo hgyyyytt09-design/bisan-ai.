@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111318">
+<title>بيسان AI</title>
+<style>
+:root{--bg:#101216;--panel:#1d222c;--panel2:#252b36;--gold:#e7c477;--gold2:#b9934e;--text:#f4f0e7;--muted:#a9a9ad}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -10%,#30291d 0,transparent 38%),var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;min-height:100vh}
+header{height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;border-bottom:1px solid #30333a;background:#15171c;position:sticky;top:0;z-index:2}
+.brand{font-size:21px;font-weight:700;color:var(--gold)}.brand small{display:block;font-size:10px;color:var(--muted);font-weight:400;margin-top:3px}
+.menu{border:1px solid #3a3d45;background:#20232b;color:var(--text);border-radius:12px;padding:9px 12px}
+main{max-width:760px;margin:0 auto;padding:22px 16px 40px}.hero{text-align:center;padding:26px 8px 20px}.hero h1{font-size:29px;margin:8px 0;color:var(--gold)}.hero p{color:var(--muted);font-size:13px;line-height:1.8;margin:0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0 25px}
+.tile{background:linear-gradient(145deg,#252b36,#1b2029);border:1px solid #343a46;border-radius:17px;padding:17px 14px;text-align:right;min-height:112px;color:var(--text);cursor:pointer}
+.tile:active{transform:scale(.99)}.tile .ico{font-size:22px;color:var(--gold)}.tile b{display:block;margin:9px 0 5px;font-size:15px}.tile span{color:var(--muted);font-size:11px}
+.section-title{display:flex;justify-content:space-between;align-items:center;margin:24px 2px 12px}.section-title h2{font-size:17px;margin:0}.section-title span{font-size:11px;color:var(--gold)}
+.chatbox{background:#1c212a;border:1px solid #343a46;border-radius:18px;padding:14px;margin-top:12px}
+#messages{min-height:120px;max-height:300px;overflow:auto;display:flex;flex-direction:column;gap:10px}
+.msg{padding:11px 13px;border-radius:13px;line-height:1.7;font-size:13px;max-width:92%}.bot{background:#292f3b;align-self:flex-start}.user{background:#59482b;align-self:flex-end}
+form{display:flex;gap:8px;margin-top:12px}input{flex:1;min-width:0;background:#11151c;border:1px solid #414652;border-radius:12px;padding:13px;color:white;font:inherit}button.send{background:var(--gold);border:0;border-radius:12px;padding:0 18px;font-weight:bold;color:#241d11}
+.note{font-size:11px;color:#a9a9ad;line-height:1.7;margin:10px 3px}.recent{background:#1c212a;border:1px solid #303744;border-radius:13px;padding:13px;margin:9px 0;font-size:13px}.recent small{display:block;color:var(--muted);margin-top:5px}
+footer{text-align:center;color:#777;font-size:11px;padding:25px 10px}
+@media(min-width:620px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.hero{padding-top:40px}}
+</style>
+</head>
+<body>
+<header><div class="brand">بيسان AI<small>مساعدك الذكي للإبداع</small></div><button class="menu" aria-label="الإعدادات" onclick="alert('الإعدادات ستُضاف في النسخة القادمة')">⚙</button></header>
+<main>
+<section class="hero"><div style="font-size:34px">✦</div><h1>منصة بيسان AI</h1><p>مساحة إبداعية للكتابة وصناعة الأفكار والمحتوى<br>ابدأ فكرتك، ودع الإبداع ينطلق.</p></section>
+<section class="grid">
+<button class="tile" onclick="startPrompt('ساعدني في كتابة محتوى مميز')"><div class="ico">✎</div><b>كتابة المحتوى</b><span>من فكرة إلى مسودة</span></button>
+<button class="tile" onclick="startPrompt('اقترح لي أفكار فيديوهات يوتيوب')"><div class="ico">☏</div><b>المساعد الذكي</b><span>اسأل وابدأ الحوار</span></button>
+<button class="tile" onclick="startPrompt('اكتب لي مخططاً لمشروع')"><div class="ico">▤</div><b>الخطط والأفكار</b><span>رتّب أفكارك بوضوح</span></button>
+<button class="tile" onclick="startPrompt('اكتب لي منشوراً لمواقع التواصل')"><div class="ico">♧</div><b>منشورات التواصل</b><span>محتوى جاهز للتعديل</span></button>
+</section>
+<div class="section-title"><h2>المساعد الذكي</h2><span>نسخة تجريبية</span></div>
+<section class="chatbox">
+<div id="messages"><div class="msg bot">أهلاً بك في بيسان AI ✨<br>اكتب طلبك، وسأساعدك في تجهيز فكرة أو مسودة تجريبية.</div></div>
+<form id="chatForm"><input id="prompt" placeholder="اكتب رسالتك هنا..." autocomplete="off"><button class="send" type="submit">إرسال</button></form>
+<p class="note">تنبيه: هذه واجهة أولية للعرض؛ الردود حالياً تجريبية وليست متصلة بنموذج ذكاء اصطناعي حقيقي.</p>
+</section>
+<div class="section-title"><h2>أعمالك الأخيرة</h2><span>عرض الكل</span></div>
+<div class="recent">أفكار لإطلاق نشرة أسبوعية<small>مسودة تجريبية</small></div>
+<div class="recent">إعلان العدد الأول من النشرة<small>مسودة تجريبية</small></div>
+</main>
+<footer>بيسان AI · نسخة أولية قيد التطوير</footer>
+<script>
+const messages=document.getElementById('messages'), input=document.getElementById('prompt');
+function startPrompt(t){input.value=t;input.focus()}
+document.getElementById('chatForm').addEventListener('submit',e=>{
+ e.preventDefault(); const t=input.value.trim(); if(!t)return;
+ const u=document.createElement('div');u.className='msg user';u.textContent=t;messages.appendChild(u);
+ const b=document.createElement('div');b.className='msg bot';b.textContent='وصل طلبك! هذه نسخة واجهة تجريبية. لتمكين الردود الحقيقية، نحتاج ربط خدمة ذكاء اصطناعي بمفتاح API من خلال خادم آمن.';messages.appendChild(b);
+ input.value='';messages.scrollTop=messages.scrollHeight;
+});
+</script>
+</body></html>
